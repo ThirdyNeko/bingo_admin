@@ -1,0 +1,206 @@
+/* =========================================================
+   BINGO ADMIN LOGIN
+   ========================================================= */
+
+body.login-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.login-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.login-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #6366f1;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.login-eyebrow {
+    display: block;
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.login-card h2 {
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.login-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin: 8px 0 28px;
+}
+
+/* =========================================================
+   ERROR ALERT
+   ========================================================= */
+
+.login-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #b91c1c;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.login-alert i {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.login-card .form-label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-card .form-control {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #1e293b;
+    font-size: 14px;
+    padding: 12px 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.login-card .form-control:focus {
+    background-color: #fff;
+    color: #1e293b;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.15);
+}
+
+/* Password input + eye toggle */
+.login-card .input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+}
+
+.toggle-password {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 16px;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #6366f1;
+    background-color: #fff;
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .toggle-password {
+    border-color: #6366f1;
+}
+
+.input-group:focus-within {
+    border-radius: 10px;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.15);
+}
+
+.input-group:focus-within .form-control:focus {
+    box-shadow: none;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #6366f1;
+    border: 0;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.login-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.22);
+}
+
+.login-btn:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.3);
+}
+
+.login-footnote {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .login-card {
+        padding: 24px;
+    }
+
+    .login-card h2 {
+        font-size: 24px;
+    }
+
+}

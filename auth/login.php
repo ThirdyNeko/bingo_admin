@@ -115,115 +115,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         rel="stylesheet"
     >
 
+    <link
+        href="../css/login.css"
+        rel="stylesheet"
+    >
+
 </head>
 
 
-<body class="bg-dark d-flex align-items-center" style="min-height:100vh;">
-
-
-<style>
-
-body {
-    background: radial-gradient(
-        circle at top,
-        #1f1f1f,
-        #0f0f0f
-    );
-}
-
-.card {
-    background-color: #1a1a1a;
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.05);
-}
-
-.form-control {
-    background-color: #2a2a2a;
-    border: 1px solid #444;
-    color: #fff;
-}
-
-.form-control:focus {
-    background-color: #2a2a2a;
-    color: #fff;
-    border-color: #0d6efd;
-    box-shadow:
-        0 0 0 0.2rem
-        rgba(13,110,253,.25);
-}
-
-.form-control::placeholder {
-    color: #aaa;
-}
-
-.toggle-password {
-    background-color: #2a2a2a;
-    border: 1px solid #444;
-    color: #aaa;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.toggle-password:hover {
-    color: #fff;
-    background-color: #333;
-}
-
-</style>
-
+<body class="login-page">
 
 <div class="container">
 
     <div class="row justify-content-center">
 
-        <div class="col-md-4">
+        <div class="col-xl-4 col-lg-5 col-md-7">
 
-            <div class="card shadow-lg rounded-4">
+            <div class="login-card">
 
-                <div class="card-body p-4">
+                <div class="login-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
 
-                    <h3 class="text-center mb-4">
-                        🔐 Admin Login
-                    </h3>
-
-
-                    <?php if ($error): ?>
-
-                        <div class="alert alert-danger text-center">
-                            <?= htmlspecialchars($error) ?>
-                        </div>
-
-                    <?php endif; ?>
+                <span class="login-eyebrow">ADMIN ACCESS</span>
+                <h2>Sign in</h2>
+                <p class="login-subtitle">
+                    Manage your Bingo games and winners.
+                </p>
 
 
-                    <form method="POST">
+                <?php if ($error): ?>
 
-                        <div class="mb-4">
+                    <div class="login-alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span><?= htmlspecialchars($error) ?></span>
+                    </div>
 
-                            <label class="form-label">
-                                Admin Name
-                            </label>
-
-                            <input
-                                type="text"
-                                name="name"
-                                class="form-control form-control-lg text-center"
-                                placeholder="Enter Admin Name"
-                                autocomplete="username"
-                                required
-                            >
-
-                        </div>
+                <?php endif; ?>
 
 
-                        <div class="input-group mb-4">
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="name">
+                            Admin name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-control"
+                            placeholder="Enter admin name"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="mb-4">
+
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+
+                        <div class="input-group">
 
                             <input
                                 type="password"
                                 id="password"
                                 name="password"
-                                class="form-control form-control-lg text-center"
-                                placeholder="Enter Password"
+                                class="form-control"
+                                placeholder="Enter password"
                                 autocomplete="current-password"
                                 required
                             >
@@ -237,22 +202,19 @@ body {
 
                         </div>
 
+                    </div>
 
-                        <button
-                            type="submit"
-                            class="btn btn-primary btn-lg w-100"
-                        >
-                            Login
-                        </button>
 
-                    </form>
+                    <button type="submit" class="login-btn">
+                        Sign in
+                    </button>
 
-                </div>
+                </form>
 
             </div>
 
 
-            <p class="text-center text-secondary small mt-3">
+            <p class="login-footnote">
                 Authorized administrators only
             </p>
 

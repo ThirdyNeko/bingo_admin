@@ -357,6 +357,17 @@ include 'partials/sidebar.php';
             </div>
         </div>
 
+        <!-- DEPARTMENT FILTER (options are filled in by manage_game.js) -->
+        <div class="mg-table-filters">
+            <label for="departmentFilter" class="mg-filter-label">
+                <i class="bi bi-funnel"></i>
+                Department
+            </label>
+            <select id="departmentFilter" class="mg-filter-select">
+                <option value="">All departments</option>
+            </select>
+        </div>
+
         <div class="mg-table-container">
             <table id="playersTable" class="table align-middle w-100">
                 <thead>

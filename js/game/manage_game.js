@@ -18,6 +18,66 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ============================================================
+  // DEPARTMENT FILTER
+  // The option list is rebuilt from each players response, so new
+  // departments show up as players join. The current selection is kept.
+  // ============================================================
+  const departmentFilter = document.getElementById("departmentFilter");
+  const NO_DEPARTMENT_VALUE = "__none__";
+  let departmentOptionsKey = "";
+
+  function syncDepartmentOptions(json) {
+    if (!departmentFilter || !json) return;
+
+    const departments = Array.isArray(json.departments) ? json.departments : [];
+    const hasBlank = !!json.hasBlankDepartment;
+    const selected = departmentFilter.value;
+
+    // Skip the rebuild if nothing changed (avoids disturbing an open dropdown).
+    const key = JSON.stringify([departments, hasBlank, selected]);
+    if (key === departmentOptionsKey) return;
+    departmentOptionsKey = key;
+
+    departmentFilter.innerHTML = "";
+
+    function addOption(value, label) {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = label;
+      departmentFilter.appendChild(opt);
+    }
+
+    addOption("", "All departments");
+    departments.forEach(function (dept) {
+      addOption(dept, dept);
+    });
+    if (hasBlank) {
+      addOption(NO_DEPARTMENT_VALUE, "No department");
+    }
+
+    // Keep the current selection even if it no longer has players,
+    // so the dropdown always matches what the table is filtered by.
+    const exists = Array.prototype.some.call(
+      departmentFilter.options,
+      function (o) {
+        return o.value === selected;
+      },
+    );
+    if (!exists && selected !== "") {
+      addOption(
+        selected,
+        selected === NO_DEPARTMENT_VALUE ? "No department" : selected,
+      );
+    }
+
+    departmentFilter.value = selected;
+  }
+
+  $("#playersTable").on("xhr.dt", function (e, settings, json) {
+    syncDepartmentOptions(json);
+  });
+
+  // ============================================================
   // PLAYER DATATABLE
   // ============================================================
   const playersTable = $("#playersTable").DataTable({
@@ -49,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "POST",
       data: function (d) {
         d.game_id = gameId;
+        d.department = departmentFilter ? departmentFilter.value : "";
       },
       error: function (xhr, status, error) {
         console.error("=== GAME PLAYERS AJAX ERROR ===");
@@ -176,6 +237,13 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     },
   });
+
+  // Reload from the first page whenever the department changes.
+  if (departmentFilter) {
+    departmentFilter.addEventListener("change", function () {
+      playersTable.ajax.reload();
+    });
+  }
 
   // ============================================================
   // PLAYER COUNT BADGES

@@ -144,11 +144,21 @@ if (!empty($winnerCardIds)) {
 }
 
 // 4️⃣ Build winner queue
-// Level 1 = the picked winners. Remaining normal cards fill the next
-// levels, and restricted cards come strictly after all of them (they
-// never share a level with a normal card).
-$normalOthers     = array_column($normalCards, 'card_id');
-$restrictedOthers = array_column($restrictedCards, 'card_id');
+// Level 1 = the picked winners. The remaining cards in each pool are
+// ordered with the same weighted random draw, so the queue isn't just
+// insertion order. Restricted cards still come strictly after all normal ones.
+$drainPool = function (array &$pool) {
+    $ordered = [];
+    while (!empty($pool)) {
+        $picked = weightedRandomPick($pool); // removes the item from $pool
+        if ($picked === null || $picked === false) break;
+        $ordered[] = $picked;
+    }
+    return $ordered;
+};
+
+$normalOthers     = $drainPool($normalCards);
+$restrictedOthers = $drainPool($restrictedCards);
 
 $winnerQueue = [];
 $winnerQueue[] = $winnerCardIds;

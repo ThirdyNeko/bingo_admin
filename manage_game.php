@@ -98,9 +98,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['set_restriction'])) {
     exit;
 }
 
+/* ==============================
+   HANDLE KICK PLAYER (pre-start only)
+   Removes the player from this game by clearing their current_game.
+============================== */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['kick_player'])) {
+    if (!$game['started']) {
+        $userId = (int) ($_POST['user_id'] ?? 0);
+
+        $kickStmt = $pdo->prepare("UPDATE users SET current_game = NULL WHERE id = ? AND current_game = ?");
+        $kickStmt->execute([$userId, $gameId]);
+    }
+
+    header("Location: manage_game.php?game_id=".$gameId);
+    exit;
+}
+
 $playerCountStmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE current_game=?");
 $playerCountStmt->execute([$gameId]);
 $playerCount = (int) $playerCountStmt->fetchColumn();
+
+/* ==============================
+   GAME FINISHED + WINNER QUEUE
+   "Finished" = the game started and the declared winners have reached the
+   number needed. If your game table has a status/finished column, use it
+   here instead.
+============================== */
+$declaredWinners = json_decode($game['game_winners'] ?? '', true);
+$declaredCount = is_array($declaredWinners) ? count($declaredWinners) : 0;
+$gameFinished = !empty($game['started'])
+    && (int) $game['winners'] > 0
+    && $declaredCount >= (int) $game['winners'];
+
+$winnerQueueRows = [];
+if ($gameFinished) {
+    $queueStmt = $pdo->prepare("
+        SELECT q.level, q.card_id, u.name, u.department
+        FROM game_winner_queue q
+        INNER JOIN user_cards uc ON uc.id = q.card_id
+        LEFT JOIN users u ON u.id = uc.user_id
+        WHERE q.game_id = ?
+        ORDER BY q.level ASC, u.name ASC, q.card_id ASC
+    ");
+    $queueStmt->execute([$gameId]);
+    $winnerQueueRows = $queueStmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
 $revealDurationSeconds = round((($game['reveal_duration_ms'] ?? 1200)) / 1000, 1);
 $drawMode = $game['draw_mode'] ?? 'auto';
@@ -378,6 +420,7 @@ include 'partials/sidebar.php';
                         <th>Mode</th>
                         <th>Cards</th>
                         <th>Restriction</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -470,6 +513,64 @@ include 'partials/sidebar.php';
         </a>
 
     </div>
+
+    <?php if ($gameFinished): ?>
+    <!-- WINNER QUEUE (finished games only) -->
+    <div class="mg-players-card">
+
+        <div class="mg-players-header">
+            <div class="mg-section-heading">
+                <div class="mg-section-icon">
+                    <i class="bi bi-list-ol"></i>
+                </div>
+                <div>
+                    <h5>Winner Queue</h5>
+                    <p>Order in which cards were queued to win this game.</p>
+                </div>
+            </div>
+
+            <div class="mg-player-counter">
+                <i class="bi bi-layers"></i>
+                <span><?= count($winnerQueueRows) ?></span>
+                <span>Cards</span>
+            </div>
+        </div>
+
+        <div class="mg-table-container">
+            <table id="winnerQueueTable" class="table align-middle w-100">
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>Player</th>
+                        <th>Department</th>
+                        <th>Card #</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($winnerQueueRows as $row): ?>
+                        <tr>
+                            <td>
+                                <span class="mg-level-badge<?= (int) $row['level'] === 1 ? ' winner' : '' ?>">
+                                    Level <?= (int) $row['level'] ?>
+                                </span>
+                            </td>
+                            <td><?= htmlspecialchars($row['name'] ?? 'Unknown player') ?></td>
+                            <td>
+                                <?php if (!empty($row['department'])): ?>
+                                    <?= htmlspecialchars($row['department']) ?>
+                                <?php else: ?>
+                                    <span class="text-muted">—</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>#<?= (int) $row['card_id'] ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <?php endif; ?>
 
 </div>
 

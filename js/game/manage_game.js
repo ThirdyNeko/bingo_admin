@@ -222,6 +222,38 @@ document.addEventListener("DOMContentLoaded", function () {
           );
         },
       },
+
+      {
+        data: "id",
+        orderable: false,
+        searchable: false,
+        width: "100px",
+        render: function (data, type, row) {
+          if (type !== "display") return data;
+
+          // Players can only be kicked before the game starts.
+          if (gameStarted) {
+            return '<span class="text-muted">—</span>';
+          }
+
+          // row.name is already HTML-escaped by the server.
+          return (
+            '<form method="POST" action="manage_game.php?game_id=' +
+            encodeURIComponent(gameId) +
+            '" class="d-inline kick-form" data-name="' +
+            row.name +
+            '">' +
+            '<input type="hidden" name="user_id" value="' +
+            row.id +
+            '">' +
+            '<button type="submit" name="kick_player" value="1" ' +
+            'class="btn btn-sm btn-outline-danger">' +
+            '<i class="bi bi-person-x"></i> Kick' +
+            "</button>" +
+            "</form>"
+          );
+        },
+      },
     ],
 
     createdRow: function (row, data) {
@@ -236,6 +268,43 @@ document.addEventListener("DOMContentLoaded", function () {
         );
       }
     },
+  });
+
+  // ============================================================
+  // WINNER QUEUE TABLE (only rendered once the game is finished)
+  // ============================================================
+  const winnerQueueEl = document.getElementById("winnerQueueTable");
+
+  if (winnerQueueEl) {
+    $(winnerQueueEl).DataTable({
+      ordering: false,
+      responsive: true,
+      pageLength: 25,
+      lengthMenu: [10, 25, 50, 100],
+      language: {
+        emptyTable: "No winner queue was recorded for this game.",
+        zeroRecords: "No matching cards found.",
+        search: "",
+        searchPlaceholder: "Search queue...",
+        lengthMenu: "Show _MENU_ cards",
+        info: "Showing _START_ to _END_ of _TOTAL_ cards",
+        infoEmpty: "No cards available",
+        infoFiltered: "(filtered from _MAX_ total cards)",
+        paginate: {
+          previous: "‹",
+          next: "›",
+        },
+      },
+    });
+  }
+
+  // Confirm before kicking a player.
+  $("#playersTable").on("submit", ".kick-form", function (e) {
+    const name = this.dataset.name || "this player";
+
+    if (!confirm("Remove " + name + " from this game?")) {
+      e.preventDefault();
+    }
   });
 
   // Reload from the first page whenever the department changes.

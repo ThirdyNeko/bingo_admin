@@ -453,13 +453,15 @@
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
-#playersTable {
+#playersTable,
+#winnerQueueTable {
     border-collapse: separate !important;
     border-spacing: 0;
     width: 100% !important;
 }
 
-#playersTable thead th {
+#playersTable thead th,
+#winnerQueueTable thead th {
     background: #f8fafc;
     color: #64748b;
     font-size: 11px;
@@ -471,7 +473,8 @@
     white-space: nowrap;
 }
 
-#playersTable tbody td {
+#playersTable tbody td,
+#winnerQueueTable tbody td {
     padding: 15px;
     border-bottom: 1px solid #f0f2f6 !important;
     font-size: 13px;
@@ -479,11 +482,13 @@
     vertical-align: middle;
 }
 
-#playersTable tbody tr:hover td {
+#playersTable tbody tr:hover td,
+#winnerQueueTable tbody tr:hover td {
     background: #fafbff;
 }
 
-#playersTable tbody tr:last-child td {
+#playersTable tbody tr:last-child td,
+#winnerQueueTable tbody tr:last-child td {
     border-bottom: none !important;
 }
 
@@ -582,16 +587,19 @@
 }
 
 /* ROW ALERTS */
-#playersTable tbody tr.table-danger td {
+#playersTable tbody tr.table-danger td,
+#winnerQueueTable tbody tr.table-danger td {
     background: #fff1f2 !important;
 }
 
-#playersTable tbody tr.table-danger:hover td {
+#playersTable tbody tr.table-danger:hover td,
+#winnerQueueTable tbody tr.table-danger:hover td {
     background: #ffe4e6 !important;
 }
 
 /* BACKEND BUTTONS */
-#playersTable .btn {
+#playersTable .btn,
+#winnerQueueTable .btn {
     border-radius: 8px;
     font-size: 11px;
     font-weight: 600;
@@ -929,4 +937,22 @@
     .mg-overview-value {
         font-size: 21px;
     }
+}
+
+/* WINNER QUEUE LEVEL BADGE */
+.mg-level-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mg-level-badge.winner {
+    background: #dcfce7;
+    color: #15803d;
 }
